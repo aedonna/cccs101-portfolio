@@ -450,16 +450,20 @@ thead th {
     background: var(--color-primary-hover);
 }
 
-/* About page profile layout */
+/* ===== About page ===== */
 .profile-layout {
     display: flex;
-    gap: 2rem;
+    gap: 2.5rem;
     align-items: flex-start;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 2rem;
     margin-bottom: 2rem;
 }
 
 .profile-photo {
-    width: 300px;
+    width: 260px;
     max-width: 100%;
     height: auto;
     border-radius: var(--radius);
@@ -469,4 +473,45 @@ thead th {
 .profile-text {
     flex: 1;
     min-width: 0;
+}
+
+.profile-text h2 {
+    margin-top: 0;
+}
+
+.profile-text dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.6rem 1.5rem;
+    margin-top: 1.25rem;
+}
+
+.profile-text dt {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.profile-text dd {
+    margin: 0;
+}
+
+/* Skills and Quick Facts cards */
+.profile-layout ~ section,
+.profile-layout ~ aside {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.profile-layout ~ section h2,
+.profile-layout ~ aside h2 {
+    margin-top: 0;
+}
+
+.profile-layout ~ section ul,
+.profile-layout ~ aside ul {
+    margin: 0;
+    padding-left: 1.5rem;
 }
