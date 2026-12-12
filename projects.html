@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | Aedonna C. Junio | CCCS 101 E-Portfolio</title>
+    <title>Projects | Aedonna Junio | CCCS 101 E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -33,113 +33,155 @@
 <main id="main-content" class="container">
 
     <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+        <h1>My Projects</h1>
+        <p>A selection of my work in computational thinking, systems, and networking, with what I did and what I learned from each.</p>
     </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
+    <section class="project-group" id="computational-thinking">
+        <h2>Computational Thinking</h2>
         <div class="cards-grid">
 
-<article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
-</article>
+            <article class="card">
+                <h3>Municipal Water Tariff Billing</h3>
+                <p class="artifact-meta">Learning Task 2, Problem 1 | Flowchart | Skills: decomposition, tiered pricing, conditional discount</p>
+                <figure>
+                    <img src="assets/images/water-tariff-flowchart.png" alt="Flowchart that inputs water consumption and senior status, computes the charge for each tier when consumption is above 10, 20, and 35 cubic meters, adds the base fee, applies a 5 percent senior discount if it applies, adds the surcharge, and displays the final bill" width="REAL-WIDTH" height="REAL-HEIGHT">
+                    <figcaption>Flowchart for the water billing algorithm, drawn in draw.io.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I created a flowchart that calculates a customer's water bill based on water consumption, discounts, and surcharges.</p>
+                <p><strong>What I learned:</strong> I learned how conditions are used to apply different rates and discounts in a billing system.</p>
+            </article>
 
-<article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
+            <article class="card">
+                <h3>Academic Standing and Latin Honors Checker</h3>
+                <p class="artifact-meta">Learning Task 2, Problem 2 | Flowchart | Skills: nested conditions, decision making</p>
+                <figure>
+                    <img src="assets/images/academic-standing-flowchart.png" alt="Flowchart that inputs a student's grade average, failing grades, and violation status, then checks in order for disqualification, a disciplinary violation, and the grade ranges for Summa, Magna, and Cum Laude, Academic Distinction, or Regular Graduation, and outputs the standing and honors eligibility" width="REAL-WIDTH" height="REAL-HEIGHT">
+                    <figcaption>Flowchart for the academic standing checker, drawn in draw.io.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I designed a flowchart that determines a student's academic standing and Latin honors eligibility based on GWA, failing grades, and violations.</p>
+                <p><strong>What I learned:</strong> I learned how multiple conditions can affect a decision and how flowcharts make complex logic easier to understand.</p>
+            </article>
+
+            <article class="card">
+                <h3>Flood Alert and Siren Escalation</h3>
+                <p class="artifact-meta">Learning Task 2, Problem 3 | Flowchart and pseudocode | Skills: loops, accumulators, peak-value tracking</p>
+                <figure>
+                    <img src="assets/images/flood-alert-flowchart.png" alt="Flowchart of a loop that reads the water level 12 times, adds it to a total, tracks the peak, shows Normal, Alert, Pre-evacuation, or Critical status, counts critical hours, and displays the peak, average, and critical hours at the end" width="REAL-WIDTH" height="REAL-HEIGHT">
+                    <figcaption>Flowchart for the flood alert algorithm, drawn in draw.io.</figcaption>
+                </figure>
+                <pre><code>BEGIN
+    SET previous_H &lt;- 0
+    SET total &lt;- 0
+    SET peak &lt;- 0
+    SET critical_status_count &lt;- 0
+    FOR T &lt;- 1 to 12
+        PROMPT "Enter water level"
+        INPUT H
+        SET total &lt;- total + H
+        IF H &gt; peak THEN
+            SET peak &lt;- H
+        ENDIF
+        IF H &lt; 3.0 THEN
+            DISPLAY "STATUS: NORMAL (Green Light)"
+        ELSE IF H &lt; 5.0 THEN
+            DISPLAY "STATUS: ALERT (Yellow Light)"
+            IF T &gt; 1 THEN
+                SET rise_rate &lt;- H - previous_H
+                DISPLAY "Hourly Rise Rate: ", rise_rate, " m"
+            ENDIF
+        ELSE IF H &lt; 7.0 THEN
+            DISPLAY "STATUS: PRE-EVACUATION (Orange Light)"
+            DISPLAY "Sound Pulsed Warning Siren"
+        ELSE
+            DISPLAY "STATUS: CRITICAL EVACUATION (Red Light)"
+            DISPLAY "Trigger Continuous Siren"
+            DISPLAY "Send SMS Emergency Broadcast"
+            SET critical_status_count &lt;- critical_status_count + 1
+        ENDIF
+        SET previous_H &lt;- H
+    ENDFOR
+    SET average &lt;- total / 12
+    DISPLAY "Peak Water Level: ", peak, " m"
+    DISPLAY "Average Water Level: ", average, " m"
+    DISPLAY "Total Hours in Critical Status: ", critical_status_count
 END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
-</article>
+                <p><strong>What I did:</strong> I developed a flowchart that monitors water levels and triggers alerts, sirens, and emergency notifications when needed.</p>
+                <p><strong>What I learned:</strong> I learned how loops, counters, and conditions work together in real-time monitoring systems.</p>
+            </article>
 
         </div>
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
-
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-
-    </section>
-
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
+    <section class="project-group" id="systems-cli">
+        <h2>Systems and Command Line</h2>
         <div class="cards-grid">
 
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
+            <article class="card">
+                <h3>Setting Up My Project With Git Bash</h3>
+                <p class="artifact-meta">E-portfolio project | Command-line work | Skills: folder navigation, Git commands</p>
+                <pre><code>mkdir FP_Junio
+cd FP_Junio
+mkdir evidence
+git init -b main
+git add .
+git commit -m "feat: start e-portfolio from the lesson code"
+git push -u origin main
+git log --oneline</code></pre>
+                <p><strong>What I did:</strong> I used Git Bash to make my project folders, start a Git repository, save my first commit, and send it to GitHub.</p>
+                <p><strong>What I learned:</strong> A commit is a saved snapshot with a message, and a push sends those snapshots to GitHub. Writing clear messages like feat: and fix: makes my history easy to read.</p>
+            </article>
+
+            <article class="card">
+                <h3>Binary Representation of My First Name</h3>
+                <p class="artifact-meta">Data representation practice | Binary and ASCII | Skills: number systems, character encoding</p>
+                <pre><code>A = 65  = 01000001
+e = 101 = 01100101
+d = 100 = 01100100
+o = 111 = 01101111
+n = 110 = 01101110
+a = 97  = 01100001</code></pre>
+                <p><strong>What I did:</strong> I looked up the ASCII number for each letter of my first name and wrote each number in 8-bit binary.</p>
+                <p><strong>What I learned:</strong> A computer stores letters as numbers, so a capital A and a lowercase a have different codes (65 and 97).</p>
+            </article>
 
         </div>
-
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-
     </section>
 
+    <section class="project-group" id="networking-security">
+        <h2>Networking and Security</h2>
+        <div class="cards-grid">
 
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
+            <article class="card">
+                <h3>Privacy Checklist for My Website</h3>
+                <p class="artifact-meta">E-portfolio project | Cybersecurity | Skills: protecting personal data</p>
+                <pre><code>[x] No home address
+[x] No phone number
+[x] No birthday
+[x] No student ID
+[x] Only my municipality as hometown</code></pre>
+                <p><strong>What I did:</strong> I listed the private details I kept off my website and checked every page against the list before publishing.</p>
+                <p><strong>What I learned:</strong> Anything I publish can be seen by anyone, so I only share my municipality as my hometown and keep other personal details off.</p>
+            </article>
+
+            <article class="card">
+                <h3>How a Web Page Reaches My Browser</h3>
+                <p class="artifact-meta">Networking practice | Network diagram in text | Skills: client-server model, DNS</p>
+                <pre><code>My Browser  --1. What is the address?-->  DNS Server
+My Browser  &lt;--2. Here is the address--  DNS Server
+My Browser  --3. Send me the page-->      Web Server
+My Browser  &lt;--4. Here is the page--     Web Server</code></pre>
+                <p><strong>What I did:</strong> I wrote the four steps that happen when I open a website, from asking for the address to receiving the page.</p>
+                <p><strong>What I learned:</strong> DNS works like a phonebook that turns a website name into an address, so the browser knows which server to ask for the page.</p>
+            </article>
+           
+        </div>
+    </section>
 
 </main>
 
 <footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
+    <p>&copy; 2026 Aedonna Junio | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
     <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
 </footer>
 </body>
