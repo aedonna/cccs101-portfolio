@@ -532,3 +532,73 @@ thead th {
     margin: 0;
     padding-left: 1.5rem;
 }
+
+/* ===== Home page ===== */
+.hero-section {
+    background: var(--color-tint);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 3rem 1.5rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.hero-section h1 {
+    margin-top: 0;
+    color: var(--color-primary);
+}
+
+.hero-section p {
+    max-width: 60ch;
+    margin: 1rem auto 0;
+    color: var(--color-muted);
+    font-size: 1.1rem;
+}
+
+.home-links h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.home-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+.home-grid a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.home-grid a strong {
+    color: var(--color-primary);
+    font-size: 1.15rem;
+}
+
+.home-grid a:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-grid a {
+        transition: none;
+    }
+
+    .home-grid a:hover {
+        transform: none;
+    }
+}
