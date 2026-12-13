@@ -1,15 +1,15 @@
 :root {
-    --color-primary: #1e3a8a;
-    --color-primary-hover: #1e40af;
-    --color-dark: #0f172a;
-    --color-text: #1e293b;
-    --color-muted: #475569;
-    --color-subtle: #64748b;
-    --color-border: #e2e8f0;
-    --color-surface: #ffffff;
-    --color-page: #f8fafc;
-    --color-tint: #eff6ff;
-    --color-focus: #93c5fd;
+    --color-primary: #7b1e3a;
+    --color-primary-hover: #5c1530;
+    --color-dark: #2b0a14;
+    --color-text: #2a1d20;
+    --color-muted: #5a4a4e;
+    --color-subtle: #75656a;
+    --color-border: #e8dfd0;
+    --color-surface: #fffdf8;
+    --color-page: #faf6ee;
+    --color-tint: #f3ebdd;
+    --color-focus: #b0415f;
     --radius: 8px;
 }
 
@@ -59,7 +59,7 @@ body {
 .logo a {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #1e3a8a;
+    color: var(--color-primary);
     text-decoration: none;
 }
 
@@ -78,12 +78,12 @@ body {
 
 .nav-links a:hover,
 .nav-links a:focus {
-    color: #1e3a8a;
+    color: var(--color-primary);
 }
 
 .nav-links a.active {
-    color: #1e3a8a;
-    border-bottom: 2px solid #1e3a8a;
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
     padding-bottom: 0.25rem;
 }
 
@@ -141,7 +141,7 @@ body {
 
 .card h3 {
     font-size: 1.25rem;
-    color: #1e3a8a;
+    color: var(--color-primary);
     margin-bottom: 0.75rem;
 }
 
@@ -153,7 +153,7 @@ body {
 
 .btn {
     display: inline-block;
-    color: #1e3a8a;
+    color: var(--color-primary);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
@@ -601,4 +601,117 @@ thead th {
     .home-grid a:hover {
         transform: none;
     }
+}
+
+/* ===== Editorial burgundy and cream ===== */
+body {
+    background: var(--color-page);
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h2 {
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.5rem;
+}
+
+/* Header and navigation */
+.site-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.logo a {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    text-decoration: none;
+}
+
+.nav-links a {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--color-muted);
+    padding: 0.5rem 0.75rem;
+}
+
+.nav-links a:hover {
+    color: var(--color-primary);
+}
+
+.nav-links a.active {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+/* Burgundy hero block */
+.hero-section {
+    background: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: var(--radius);
+    padding: 3.5rem 2rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.hero-section h1 {
+    color: var(--color-surface);
+    margin-top: 0;
+    font-size: 2.4rem;
+}
+
+.hero-section p {
+    color: var(--color-tint);
+    max-width: 60ch;
+    margin: 1rem auto 0;
+    font-size: 1.1rem;
+}
+
+/* Cards, reflections, and asides */
+.card,
+.reflection,
+.quick-facts {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    min-width: 0;
+}
+
+.quick-facts {
+    background: var(--color-tint);
+}
+
+.artifact-meta {
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Tables */
+thead th {
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
+tbody th {
+    background: var(--color-tint);
+}
+
+/* Footer */
+.site-footer {
+    background: var(--color-dark);
+    color: var(--color-tint);
+    text-align: center;
+    padding: 2rem 1rem;
 }
