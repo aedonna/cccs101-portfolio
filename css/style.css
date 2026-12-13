@@ -716,9 +716,18 @@ tbody th {
     padding: 2rem 1rem;
 }
 
-/* Fix: hero heading overflowing on small phones */
+/* Fix: stop the hero and page from being wider than the screen */
+.container,
+main,
+.hero-section {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+}
+
 .hero-section h1 {
     overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 @media (max-width: 480px) {
@@ -727,14 +736,47 @@ tbody th {
     }
 
     .hero-section {
-        padding: 1.75rem 1rem;
+        padding: 1.5rem 0.75rem;
     }
 
     .hero-section h1 {
-        font-size: 1.6rem;
+        font-size: 1.5rem;
     }
 
     .hero-section p {
         font-size: 1rem;
+    }
+}
+
+/* Fix: About page layout on phones */
+@media (max-width: 768px) {
+    .profile-layout {
+        display: block;
+        padding: 1.25rem;
+    }
+
+    .profile-photo {
+        display: block;
+        width: 100%;
+        max-width: 260px;
+        height: auto;
+        margin: 0 auto 1rem;
+    }
+
+    .profile-text {
+        min-width: 0;
+    }
+
+    .profile-text dl {
+        display: block;
+    }
+
+    .profile-text dt {
+        margin-top: 0.75rem;
+    }
+
+    .profile-text dd {
+        margin: 0;
+        overflow-wrap: anywhere;
     }
 }
